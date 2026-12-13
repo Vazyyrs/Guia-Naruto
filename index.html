@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="pt-BR»;
+<html lang="pt-BR">
 <head>
-<meta charset="UTF-8»>
+<meta charset="UTF-8">
 <title>Informativo Sobre Naruto</title>
 
 <style> body { background-image: url("Imagens/IMG_Fundo.png");
@@ -60,6 +60,26 @@ padding: 12px15px;
 border:1px solid rgba (255, 255, 255, 0.25);
 text-align: center;
 }
+
+/* Jogo */
+.jogo {
+text-align: center;
+}
+
+.jogo ul {
+text-align: left;
+}
+
+.jogo button {
+background-color: #e63946;
+color: white;
+border: none;
+border-radius: 6px;
+padding: 10px 18px;
+margin: 4px;
+font-size: 16px;
+cursor: pointer;
+}
 </style>
 
 
@@ -112,6 +132,29 @@ text-align: center;
 <a href="https://naruto.fandom.com/pt-br/wiki/Mudan%C3%A7a_da_Natureza#Combinando_com_a_Mudan%C3%A7a_da_Forma"><br>Para mais detalhes, clique no link</a>
 <br>
 <br>
+
+<div class="jogo">
+<h2>Jogo: Batalha de Elementos</h2>
+<p>Regras:</p>
+<ul>
+<li>Escolha um elemento. O computador escolhe outro ao acaso.</li>
+<li>Fogo vence Vento, Vento vence Raio, Raio vence Terra, Terra vence Água e Água vence Fogo.</li>
+<li>Nas outras combinações, a rodada empata.</li>
+<li>Quem fizer 5 pontos primeiro vence a partida.</li>
+</ul>
+
+<button onclick="jogar('Fogo')">Fogo</button>
+<button onclick="jogar('Água')">Água</button>
+<button onclick="jogar('Terra')">Terra</button>
+<button onclick="jogar('Raio')">Raio</button>
+<button onclick="jogar('Vento')">Vento</button>
+
+<p id="resultado">Escolha um elemento para começar.</p>
+<p>Você: <span id="pontos-jogador">0</span> | Computador: <span id="pontos-computador">0</span></p>
+
+<button onclick="reiniciar()">Reiniciar jogo</button>
+</div>
+
 <b>Sobre e Intuito do Site</b>
 <br>
 <P>Este site foi criado para reunir e organizar informações sobre o universo de Naruto, com foco em seus sistemas, habilidades, personagens e conceitos.
@@ -120,5 +163,65 @@ Aqui você encontrará informações sobre jutsus, chakra, natureza dos elemento
 
 O objetivo é apresentar os conteúdos de forma organizada e fácil de consultar. Cada conceito pode ser explorado individualmente, permitindo entender não apenas o que uma habilidade faz, mas também sua relação com chakra, elementos, usuários e outras técnicas.</p>
 </div>
+
+<script>
+const elementos = ["Fogo", "Água", "Terra", "Raio", "Vento"];
+
+// Cada elemento e aquele que ele vence
+const vence = {
+    "Fogo": "Vento",
+    "Vento": "Raio",
+    "Raio": "Terra",
+    "Terra": "Água",
+    "Água": "Fogo"
+};
+
+let pontosJogador = 0;
+let pontosComputador = 0;
+
+function jogar(escolhaJogador) {
+    // Se a partida já acabou, não faz nada
+    if (pontosJogador === 5 || pontosComputador === 5) {
+        return;
+    }
+
+    // Sorteia um número de 0 a 4 para o computador
+    const sorteio = Math.floor(Math.random() * elementos.length);
+    const escolhaComputador = elementos[sorteio];
+
+    let mensagem = "Você: " + escolhaJogador + ". Computador: " + escolhaComputador + ". ";
+
+    if (vence[escolhaJogador] === escolhaComputador) {
+        pontosJogador++;
+        mensagem += "Você ganhou a rodada!";
+    } else if (vence[escolhaComputador] === escolhaJogador) {
+        pontosComputador++;
+        mensagem += "O computador ganhou a rodada.";
+    } else {
+        mensagem += "Empate.";
+    }
+
+    if (pontosJogador === 5) {
+        mensagem += " Fim de jogo: você venceu!";
+    } else if (pontosComputador === 5) {
+        mensagem += " Fim de jogo: o computador venceu.";
+    }
+
+    document.getElementById("resultado").textContent = mensagem;
+    atualizarPlacar();
+}
+
+function atualizarPlacar() {
+    document.getElementById("pontos-jogador").textContent = pontosJogador;
+    document.getElementById("pontos-computador").textContent = pontosComputador;
+}
+
+function reiniciar() {
+    pontosJogador = 0;
+    pontosComputador = 0;
+    atualizarPlacar();
+    document.getElementById("resultado").textContent = "Escolha um elemento para começar.";
+}
+</script>
 </body>
 </html>
